@@ -3,378 +3,1513 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frédéric Delcroix — Projets Data Science &amp; IA</title>
+  <title>Près de 50 % de précision au Go avec une IA miniature — Frédéric Delcroix</title>
   <style>
     :root {
       --bg: #ffffff;
       --bg-soft: #fafaf9;
-      --bg-chip: #f5f5f4;
+      --bg-muted: #f5f5f4;
       --border: #e7e5e4;
+      --border-soft: #f0eeeb;
       --ink: #09090b;
+      --ink-body: #27272a;
       --ink-sec: #52525b;
       --ink-muted: #71717a;
-      --orange: #ff6600;
-      --orange-soft: #fff7ed;
-      --blue: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --green: #15803d;
-      --green-soft: #f0fdf4;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --emerald: #15803d;
+      --emerald-soft: #f0fdf4;
+      --emerald-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --wood: #e7cfa1;
+      --wood-line: #8c6d3f;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      color: var(--ink-body);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 920px;
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #2563eb, #15803d);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Page layout with sticky left TOC */
+    .page-shell {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 44px 28px 96px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
     }
 
-    header {
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
+    /* Sticky Sidebar TOC */
+    .toc-rail {
+      position: sticky;
+      top: 32px;
     }
 
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-
-    .lead {
-      font-size: 16.5px;
-      color: var(--ink-sec);
-      margin-top: 12px;
-      max-width: 720px;
-    }
-
-    .header-links {
+    .toc-brand {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .btn {
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      gap: 9px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .go-stones-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .toc-brand-title {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--ink);
-      background: #ffffff;
-      transition: all 0.14s ease;
+      line-height: 1.2;
     }
 
-    .btn:hover {
-      border-color: var(--ink);
-      background: var(--bg-soft);
+    .toc-brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
     }
 
-    .btn-dark {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .btn-dark:hover {
-      background: #27272a;
-      color: #ffffff;
-    }
-
-    .btn-orange {
-      background: var(--orange-soft);
-      color: #c2410c;
-      border-color: #fed7aa;
-    }
-
-    .btn-orange:hover {
-      border-color: var(--orange);
-      background: #ffedd5;
-    }
-
-    .btn-blue {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border-color: #bfdbfe;
-    }
-
-    .btn-blue:hover {
-      border-color: var(--blue);
-      background: #dbeafe;
-    }
-
-    .section-title {
-      font-size: 12px;
+    .toc-label {
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      margin-bottom: 18px;
-    }
-
-    .projects {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .project-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 30px;
-      background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .project-card:hover {
-      border-color: #d4d4d8;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
-    .project-tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .tag-orange { background: var(--orange-soft); color: #c2410c; }
-    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .toc-link {
+      font-size: 12.5px;
+      color: var(--ink-sec);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border-left: 2px solid transparent;
+      transition: all 0.12s ease;
+      line-height: 1.35;
+    }
 
-    .project-title {
-      font-size: 22px;
-      font-weight: 750;
-      letter-spacing: -0.025em;
-      margin-top: 6px;
+    .toc-link:hover {
+      color: var(--ink);
+      background: var(--bg-soft);
+    }
+
+    .toc-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-actions {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      text-decoration: none;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+
+    .toc-btn:hover {
+      color: var(--ink);
+      border-color: #a1a1aa;
+      background: #ffffff;
+    }
+
+    /* Main Article */
+    article {
+      min-width: 0;
+    }
+
+    .hero {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 38px;
+    }
+
+    .institution-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
       color: var(--ink);
     }
 
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 18px 0 20px;
+    .hero-abstract {
+      font-size: 16.5px;
+      color: var(--ink-sec);
+      margin-top: 16px;
+      line-height: 1.65;
     }
 
-    .metric-box {
-      background: var(--bg-soft);
+    .author-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .author-name {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip-link {
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
+      color: var(--ink-sec);
+      background: var(--bg-soft);
+      transition: all 0.12s ease;
     }
 
-    .metric-val {
-      font-size: 20px;
+    .chip-link:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .chip-link-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .chip-link-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .kpi-card.highlight {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .kpi-val {
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--ink);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
 
-    .metric-lbl {
-      font-size: 11.5px;
+    .kpi-card.highlight .kpi-val {
+      color: var(--emerald);
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-body);
+      margin-top: 5px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
       color: var(--ink-muted);
       margin-top: 2px;
+      line-height: 1.35;
     }
 
-    .details-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-      color: #27272a;
+    /* Sections */
+    section.report-section {
+      margin-top: 52px;
+      scroll-margin-top: 28px;
     }
 
-    .details-list strong {
+    .section-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
       color: var(--ink);
     }
 
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #f4f4f5;
-    }
-
-    .stack-strip {
-      margin-top: 40px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .chip {
-      font-size: 12.5px;
-      color: var(--ink-sec);
-      background: var(--bg-chip);
+    /* Figures & Panels */
+    .figure-box {
       border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 999px;
+      border-radius: var(--radius);
+      background: #ffffff;
+      padding: 22px 24px;
+      margin: 22px 0;
     }
 
-    footer {
-      margin-top: 48px;
-      font-size: 12.5px;
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .figure-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .figure-caption {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      line-height: 1.5;
+    }
+
+    /* Interactive Chart Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Horizontal Benchmark Bars */
+    .bench-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bench-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 118px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .bench-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .bench-label small {
+      display: block;
+      font-size: 11px;
+      font-weight: 450;
       color: var(--ink-muted);
     }
 
-    @media (max-width: 680px) {
-      .metrics-row { grid-template-columns: 1fr; }
-      .project-card { padding: 20px; }
-      h1 { font-size: 30px; }
+    .bench-track {
+      height: 22px;
+      background: var(--bg-muted);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bench-bar {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .bar-base { background: #64748b; }
+    .bar-mob { background: #3b82f6; }
+    .bar-se { background: #1d4ed8; }
+    .bar-mix { background: #4f46e5; }
+    .bar-dist { background: #7c3aed; }
+    .bar-prune { background: #15803d; }
+    .bar-teacher { background: repeating-linear-gradient(45deg, #27272a, #27272a 6px, #3f3f46 6px, #3f3f46 12px); }
+
+    .bench-val {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .bench-delta {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .bench-delta.muted { color: var(--ink-muted); }
+
+    /* Architecture Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .arch-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arch-card.winner {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+
+    .arch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .arch-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink-sec);
+      flex-shrink: 0;
+    }
+
+    .arch-card.winner .arch-badge {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .arch-formula {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--ink-sec);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      padding: 6px 9px;
+      border-radius: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .arch-card p {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .arch-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: auto;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-metric strong {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .arch-card.winner .arch-metric strong {
+      color: var(--accent);
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .callout.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .callout.purple {
+      background: var(--purple-soft);
+      border-color: #ddd6fe;
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .callout-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .callout p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* Optimization comparison split */
+    .opt-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .opt-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 15px;
+      background: var(--bg-soft);
+    }
+
+    .opt-box-lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .opt-box-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .opt-box-sub {
+      font-size: 11.5px;
+      color: var(--ink-sec);
+      margin-top: 2px;
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 18px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.row-best td {
+      background: var(--emerald-soft);
+      font-weight: 600;
+    }
+
+    tr.row-teacher td {
+      background: var(--bg-soft);
+      color: var(--ink-sec);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink-sec);
+      white-space: nowrap;
+    }
+
+    .tag-win { background: var(--emerald); color: #ffffff; }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Verdict numbered cards */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .verdict-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+
+    .verdict-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .verdict-card.best {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .verdict-card.best .verdict-num {
+      background: var(--emerald);
+    }
+
+    .verdict-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-card p {
+      font-size: 13.5px;
+      margin-bottom: 0;
+      color: var(--ink-body);
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 18px 64px;
+      }
+      .toc-rail {
+        position: static;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--bg-soft);
+      }
+      .toc-actions { flex-direction: row; flex-wrap: wrap; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-grid, .verdict-grid, .opt-metrics { grid-template-columns: 1fr; }
+      .bench-row { grid-template-columns: 1fr; gap: 5px; }
+      .bench-val { text-align: left; }
+      h1 { font-size: 29px; }
+    }
+
+    /* Clean PDF / Print output */
+    @media print {
+      .progress-bar, .toc-rail, .seg-tabs, .hero-links { display: none !important; }
+      .page-shell { grid-template-columns: 1fr; padding: 0; max-width: 100%; }
+      .figure-box, .arch-card, .verdict-card, .kpi-card { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">Portfolio Data Science &amp; Intelligence Artificielle</div>
-      <h1>Frédéric Delcroix</h1>
-      <p class="lead">
-        Executive Master Intelligence Artificielle &amp; Sciences des Données (2026). Conception de modèles prédictifs rigoureux, validation temporelle anti-fuite et réseaux de neurones frugaux sous contrainte matérielle.
-      </p>
-      <div class="header-links">
-        <a class="btn btn-dark" href="https://github.com/FredericDlx" target="_blank" rel="noopener">GitHub @FredericDlx ↗</a>
-        <a class="btn btn-orange" href="https://fredericdlx.github.io/yc-2026-success-predictor/" target="_blank" rel="noopener">Démo Live YC 2026 ↗</a>
-        <a class="btn btn-blue" href="https://github.com/FredericDlx/Go" target="_blank" rel="noopener">Projet IA Jeu de Go ↗</a>
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <div class="page-shell">
+    <!-- LEFT STICKY NAVIGATION -->
+    <aside class="toc-rail">
+      <div class="toc-brand">
+        <svg class="go-stones-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="#f3e2be" stroke="#d4b47c" stroke-width="1.2"/>
+          <line x1="11" y1="4" x2="11" y2="28" stroke="#9b7b46" stroke-width="0.9"/>
+          <line x1="21" y1="4" x2="21" y2="28" stroke="#9b7b46" stroke-width="0.9"/>
+          <line x1="4" y1="11" x2="28" y2="11" stroke="#9b7b46" stroke-width="0.9"/>
+          <line x1="4" y1="21" x2="28" y2="21" stroke="#9b7b46" stroke-width="0.9"/>
+          <circle cx="11" cy="11" r="4.6" fill="#18181b"/>
+          <circle cx="21" cy="21" r="4.6" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.9"/>
+        </svg>
+        <div>
+          <div class="toc-brand-title">IA Miniature au Go</div>
+          <div class="toc-brand-sub">Budget ~100k params</div>
+        </div>
       </div>
-    </header>
 
-    <div class="section-title">Projets Phares</div>
-    <section class="projects">
-      <!-- PROJET 1 : YC 2026 -->
-      <article class="project-card">
-        <div class="card-top">
-          <div>
-            <span class="project-tag tag-orange">Machine Learning Tabulaire &amp; NLP • Anti-Leakage</span>
-            <h2 class="project-title">YC 2026 Success Predictor &amp; Explorer</h2>
-          </div>
-        </div>
+      <div class="toc-label">Sommaire</div>
+      <nav class="toc-nav" id="toc-nav">
+        <a class="toc-link active" href="#synthese">Vue d'ensemble &amp; Résultats</a>
+        <a class="toc-link" href="#donnees">1. Données &amp; Goban (golois)</a>
+        <a class="toc-link" href="#architectures">2. Architectures (~100k)</a>
+        <a class="toc-link" href="#distillation">3. Distillation (Dark Knowledge)</a>
+        <a class="toc-link" href="#pruning">4. Élagage (Pruning 66,6 %)</a>
+        <a class="toc-link" href="#conclusion">5. Bilan &amp; Perspectives</a>
+      </nav>
 
-        <div class="metrics-row">
-          <div class="metric-box">
-            <div class="metric-val">1.96×</div>
-            <div class="metric-lbl">Lift Top 10 % Scale-up (Test 2022–23)</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">0.623 / 0.668</div>
-            <div class="metric-lbl">ROC-AUC Out-Of-Time (Scale / Survie)</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">855 startups</div>
-            <div class="metric-lbl">Cohortes YC 2026 notées &amp; expliquées</div>
-          </div>
-        </div>
-
-        <ul class="details-list">
-          <li><strong>Objectif :</strong> Prédire les probabilités calibrées à horizon 5+ ans des 855 startups Y Combinator de 2026 (Scale-up/Licorne, Réussite Majeure, Survie) sans biais d'anticipation.</li>
-          <li><strong>Données &amp; Anti-Fuite :</strong> 6 408 startups issues de <code>yc-oss/api</code> (entraînement sur 3 197 startups matures 2005–2021), exclusion des variables post-hoc (<code>team_size</code>, <code>isHiring</code>, <code>partners</code>) et purge textuelle rétrospective.</li>
-          <li><strong>Méthodologie &amp; Stack :</strong> Ensemble calibré <code>scikit-learn</code> (Logistic Regression L2 + Random Forest + HistGradientBoosting), TF-IDF + SVD, Target Encoding Bayésien Out-Of-Fold (5-folds), explicabilité locale et déploiement automatisé GitHub Actions / Pages.</li>
-        </ul>
-
-        <div class="card-actions">
-          <a class="btn btn-orange" href="https://fredericdlx.github.io/yc-2026-success-predictor/" target="_blank" rel="noopener">Ouvrir la Démo Live ↗</a>
-          <a class="btn" href="https://github.com/FredericDlx/yc-2026-success-predictor" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- PROJET 2 : JEU DE GO -->
-      <article class="project-card">
-        <div class="card-top">
-          <div>
-            <span class="project-tag tag-blue">Deep Learning • CNN Frugaux • Compression</span>
-            <h2 class="project-title">Atteindre 50 % de précision au Jeu de Go avec une IA miniature</h2>
-          </div>
-        </div>
-
-        <div class="metrics-row">
-          <div class="metric-box">
-            <div class="metric-val">49,0 %</div>
-            <div class="metric-lbl">Meilleure précision (Pruning 66,6 % sparsité)</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">47,2 %</div>
-            <div class="metric-lbl">Meilleur 100k from scratch (SE + Swish)</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">~100k params</div>
-            <div class="metric-lbl">Contrainte stricte • 31 plans (19×19)</div>
-          </div>
-        </div>
-
-        <ul class="details-list">
-          <li><strong>Objectif :</strong> Concevoir un réseau de neurones évaluant le plateau de Go et prédisant le meilleur coup tout en respectant un budget strict d'environ 100 000 paramètres.</li>
-          <li><strong>Données &amp; Environnement :</strong> Librairie <code>golois</code> encodant le goban en 31 plans spatiaux (19×19) enrichis de caractéristiques expertes (historique, décompte des libertés, <em>ladders</em>).</li>
-          <li><strong>Méthodologie &amp; Stack :</strong> Benchmark d'architectures convolutives économes (ResNet, MobileNetV2, SE + Swish, MixNet) et compression avancée par Distillation de connaissances et Élagage progressif (<em>Pruning</em>).</li>
-          <li><strong>Perspectives :</strong> Exploiter un modèle Professeur beaucoup plus large pour maximiser la distillation et explorer le <em>Movement Pruning</em> afin de dépasser le plafond actuel.</li>
-        </ul>
-
-        <div class="card-actions">
-          <a class="btn btn-blue" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.pdf" target="_blank" rel="noopener">Résumé PDF ↗</a>
-          <a class="btn" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.ipynb" target="_blank" rel="noopener">Rapport Complet (Notebook) ↗</a>
-          <a class="btn" href="https://github.com/FredericDlx/Go" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="stack-strip">
-      <div class="section-title">Stack Technique</div>
-      <div class="chips">
-        <span class="chip">Python</span>
-        <span class="chip">scikit-learn</span>
-        <span class="chip">Deep Learning / CNN</span>
-        <span class="chip">Distillation &amp; Pruning</span>
-        <span class="chip">NLP / TF-IDF / SVD</span>
-        <span class="chip">Validation Temporelle</span>
-        <span class="chip">Calibration Probabiliste</span>
-        <span class="chip">golois</span>
-        <span class="chip">GitHub Actions &amp; Pages</span>
+      <div class="toc-actions">
+        <a class="toc-btn" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.ipynb" target="_blank" rel="noopener">
+          <span>Notebook (.ipynb)</span><span>↗</span>
+        </a>
+        <a class="toc-btn" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.pdf" target="_blank" rel="noopener">
+          <span>Rapport PDF original</span><span>↗</span>
+        </a>
+        <a class="toc-btn" href="https://github.com/FredericDlx/Go" target="_blank" rel="noopener">
+          <span>Dépôt GitHub</span><span>↗</span>
+        </a>
+        <button class="toc-btn" type="button" onclick="window.print()">
+          <span>Imprimer / Export PDF</span><span>⎙</span>
+        </button>
       </div>
-    </section>
+    </aside>
 
-    <footer>
-      © 2026 Frédéric Delcroix — Retrouvez tous les projets sur <a href="https://github.com/FredericDlx" style="color:var(--ink);">github.com/FredericDlx</a>.
-    </footer>
+    <!-- MAIN EDITORIAL CONTENT -->
+    <article>
+      <header class="hero" id="synthese">
+        <div class="institution-pill">
+          Executive Master IA &amp; Sciences des Données · Université Paris Dauphine · Août 2026
+        </div>
+        <h1>Comment j'ai atteint près de 50&nbsp;% de précision au Go avec un modèle d'IA miniature</h1>
+        <p class="hero-abstract">
+          Étude comparative des architectures convolutives frugales (<strong>ResNet, MobileNetV2, SE + Swish, MixNet</strong>) et des stratégies avancées de compression (<strong>Distillation de connaissances</strong> et <strong>Élagage progressif par magnitude</strong>) pour prédire le meilleur coup au jeu de Go sous une contrainte matérielle stricte d'environ <strong>100&nbsp;000 paramètres actifs</strong>.
+        </p>
+
+        <div class="author-bar">
+          <div>Par <span class="author-name">Frédéric Delcroix</span> · Août 2026</div>
+          <div class="hero-links">
+            <a class="chip-link chip-link-primary" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.ipynb" target="_blank" rel="noopener">Notebook complet ↗</a>
+            <a class="chip-link" href="https://github.com/FredericDlx/Go/blob/main/Frederic_Delcroix_Rapport_Jeu_de_Go_Executive_Master_IA_Sciences_Des_donnees_2026.pdf" target="_blank" rel="noopener">PDF original ↗</a>
+            <a class="chip-link" href="https://github.com/FredericDlx" target="_blank" rel="noopener">@FredericDlx ↗</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-val">49,0&nbsp;%</div>
+            <div class="kpi-lbl">Meilleure précision 100k</div>
+            <div class="kpi-sub">Élagage progressif (66,6&nbsp;% sparsité)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">47,21&nbsp;%</div>
+            <div class="kpi-lbl">Meilleur « from scratch »</div>
+            <div class="kpi-sub">Architecture SE + Swish (2 000 époques)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">+7,7 pts</div>
+            <div class="kpi-lbl">Progression totale</div>
+            <div class="kpi-sub">De 41,33&nbsp;% (ResNet) à 49,0&nbsp;% (Pruning)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">96,1&nbsp;%</div>
+            <div class="kpi-lbl">Du Professeur conservé</div>
+            <div class="kpi-sub">49,0&nbsp;% vs 51,01&nbsp;% avec 3× moins de poids</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- INTERACTIVE BENCHMARK VISUALIZATION -->
+      <div class="figure-box">
+        <div class="figure-header">
+          <div>
+            <div class="figure-title">Comparaison globale des 7 expériences mesurées</div>
+          </div>
+          <div class="seg-tabs" role="tablist">
+            <button class="seg-btn active" type="button" data-metric="acc">Policy Accuracy (%)</button>
+            <button class="seg-btn" type="button" data-metric="loss">Validation Loss (↓ meilleur)</button>
+          </div>
+        </div>
+
+        <div class="bench-list" id="bench-chart"></div>
+
+        <div class="figure-caption">
+          Tous les modèles comparés respectent le budget cible d'environ <strong>100k paramètres actifs</strong>, à l'exception du modèle <em>Professeur SE + Swish (~300k)</em> affiché en barre hachurée comme borne supérieure de référence.
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section class="report-section" id="donnees">
+        <div class="section-num">Section 01</div>
+        <h2>Introduction et Prétraitement des Données</h2>
+        <p>
+          Le jeu de Go présente une complexité combinatoire immense (19×19 intersections, soit 361 coups potentiels par tour). L'objectif du projet est de concevoir un réseau de neurones à double sortie capable simultanément d'<strong>évaluer la position du plateau (Value Head)</strong> et de <strong>prédire le meilleur coup à jouer (Policy Head)</strong>, tout en respectant une contrainte matérielle stricte limitée à environ <strong>100&nbsp;000 paramètres</strong>.
+        </p>
+        <p>
+          L'environnement s'appuie sur la librairie <code>golois</code>, qui encode l'état du goban sous la forme d'un tenseur dense de <strong>31 plans spatiaux de taille 19×19</strong>. Cet encodage injecte directement des caractéristiques expertes métier — <em>historique récent des coups, décompte des libertés de chaque groupe de pierres et lecture heuristique des ladders (escaliers)</em> — afin de maximiser la capacité d'apprentissage d'un modèle compact.
+        </p>
+
+        <!-- Clean SVG Pipeline Diagram -->
+        <div class="figure-box">
+          <div class="figure-title" style="margin-bottom:14px;">Architecture générale du pipeline d'entrée et des deux têtes de prédiction</div>
+          <svg viewBox="0 0 820 190" width="100%" role="img" aria-label="Pipeline Goban 19x19 vers 31 plans spatiaux, tronc 100k, Policy Head et Value Head">
+            <!-- Goban -->
+            <rect x="8" y="26" width="136" height="136" rx="10" fill="#f3e2be" stroke="#cbb07c" stroke-width="1.3"/>
+            <g stroke="#9b7b46" stroke-width="0.8">
+              <line x1="28" y1="42" x2="28" y2="146"/><line x1="52" y1="42" x2="52" y2="146"/>
+              <line x1="76" y1="42" x2="76" y2="146"/><line x1="100" y1="42" x2="100" y2="146"/>
+              <line x1="124" y1="42" x2="124" y2="146"/>
+              <line x1="28" y1="42" x2="124" y2="42"/><line x1="28" y1="68" x2="124" y2="68"/>
+              <line x1="28" y1="94" x2="124" y2="94"/><line x1="28" y1="120" x2="124" y2="120"/>
+              <line x1="28" y1="146" x2="124" y2="146"/>
+            </g>
+            <circle cx="52" cy="68" r="7.5" fill="#18181b"/>
+            <circle cx="76" cy="94" r="7.5" fill="#ffffff" stroke="#71717a" stroke-width="1"/>
+            <circle cx="100" cy="68" r="7.5" fill="#ffffff" stroke="#71717a" stroke-width="1"/>
+            <circle cx="76" cy="120" r="7.5" fill="#18181b"/>
+            <circle cx="100" cy="94" r="7.5" fill="#18181b"/>
+            <text x="76" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#52525b">Goban 19×19</text>
+
+            <!-- Arrow 1 -->
+            <line x1="152" y1="94" x2="188" y2="94" stroke="#a1a1aa" stroke-width="1.6"/>
+            <polygon points="188,89 197,94 188,99" fill="#a1a1aa"/>
+
+            <!-- 31 Planes -->
+            <rect x="204" y="34" width="160" height="120" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+            <text x="284" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">31 plans (19×19)</text>
+            <text x="284" y="83" text-anchor="middle" font-size="11" fill="#3f3f46">Librairie golois</text>
+            <text x="284" y="106" text-anchor="middle" font-size="10.5" fill="#52525b">• Historique positions</text>
+            <text x="284" y="122" text-anchor="middle" font-size="10.5" fill="#52525b">• Décompte libertés</text>
+            <text x="284" y="138" text-anchor="middle" font-size="10.5" fill="#52525b">• Heuristique ladders</text>
+
+            <!-- Arrow 2 -->
+            <line x1="370" y1="94" x2="406" y2="94" stroke="#a1a1aa" stroke-width="1.6"/>
+            <polygon points="406,89 415,94 406,99" fill="#a1a1aa"/>
+
+            <!-- Backbone 100k -->
+            <rect x="422" y="34" width="166" height="120" rx="10" fill="#18181b"/>
+            <text x="505" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Tronc Convolutif</text>
+            <text x="505" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#93c5fd">Budget ≈ 100k params</text>
+            <text x="505" y="114" text-anchor="middle" font-size="10.5" fill="#d4d4d8">ResNet · MobileNetV2</text>
+            <text x="505" y="131" text-anchor="middle" font-size="10.5" fill="#d4d4d8">SE+Swish · MixNet</text>
+
+            <!-- Split Arrows -->
+            <path d="M594 74 C615 74, 615 56, 636 56" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+            <polygon points="635,51 644,56 635,61" fill="#a1a1aa"/>
+            <path d="M594 114 C615 114, 615 132, 636 132" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+            <polygon points="635,127 644,132 635,137" fill="#a1a1aa"/>
+
+            <!-- Policy Head -->
+            <rect x="650" y="24" width="162" height="64" rx="9" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.3"/>
+            <text x="731" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Policy Head</text>
+            <text x="731" y="69" text-anchor="middle" font-size="11" fill="#3f3f46">Meilleur coup (361 sorties)</text>
+
+            <!-- Value Head -->
+            <rect x="650" y="100" width="162" height="64" rx="9" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1.3"/>
+            <text x="731" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#18181b">Value Head (GAP)</text>
+            <text x="731" y="145" text-anchor="middle" font-size="11" fill="#52525b">Évaluation du plateau</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="report-section" id="architectures">
+        <div class="section-num">Section 02</div>
+        <h2>Évaluation des Architectures Expérimentées (~100k paramètres)</h2>
+        <p>
+          Afin d'exploiter au maximum le budget de 100k paramètres, quatre familles d'architectures convolutives ont été entraînées de zéro pendant <strong>2&nbsp;000 époques</strong> dans des conditions strictement comparables.
+        </p>
+
+        <div class="arch-grid">
+          <!-- Model A -->
+          <div class="arch-card">
+            <div>
+              <div class="arch-top">
+                <h3>A. Modèle de Référence (ResNet + GAP)</h3>
+                <span class="arch-badge">Baseline</span>
+              </div>
+              <div class="arch-formula">Conv 3×3 + BatchNorm + ReLU + Skip · Value: GAP</div>
+              <p>
+                <strong>Innovation clé :</strong> remplacement de <code>Flatten() + Dense</code> par un <strong>Global Average Pooling (GAP)</strong> dans la tête de valeur. En évitant l'explosion paramétrique des couches denses, la quasi-totalité des 100k paramètres reste dédiée au tronc convolutif.
+              </p>
+              <p>
+                <strong>Observation :</strong> progression initiale rapide, puis plafonnement net après quelques centaines d'époques.
+              </p>
+            </div>
+            <div class="arch-footer">
+              <div class="arch-metric">Policy Acc : <strong>41,33&nbsp;%</strong></div>
+              <div>Val Loss : <strong>2.2389</strong></div>
+            </div>
+          </div>
+
+          <!-- Model B -->
+          <div class="arch-card">
+            <div>
+              <div class="arch-top">
+                <h3>B. MobileNetV2 (Inverted Residuals)</h3>
+                <span class="arch-badge">+1,88 pt</span>
+              </div>
+              <div class="arch-formula">Depthwise 3×3 + Pointwise 1×1 · 6 blocs (vs 5)</div>
+              <p>
+                <strong>Avantage :</strong> les convolutions séparables en profondeur découplent le filtrage spatial du mélange par canal. L'économie de paramètres permet d'empiler <strong>6 blocs au lieu de 5</strong>, élargissant le champ récepteur sur le goban.
+              </p>
+              <p>
+                <strong>Observation :</strong> apprentissage plus stable et meilleure généralisation que le ResNet classique.
+              </p>
+            </div>
+            <div class="arch-footer">
+              <div class="arch-metric">Policy Acc : <strong>43,21&nbsp;%</strong></div>
+              <div>Val Loss : <strong>2.1418</strong></div>
+            </div>
+          </div>
+
+          <!-- Model C -->
+          <div class="arch-card winner">
+            <div>
+              <div class="arch-top">
+                <h3>C. Modèle SE + Swish (Attention par canal)</h3>
+                <span class="arch-badge">Meilleur 100k (from scratch)</span>
+              </div>
+              <div class="arch-formula">MobileNetV2 + Squeeze-and-Excitation (SE) + Swish</div>
+              <p>
+                <strong>Avantage :</strong> le bloc <strong>SE</strong> observe globalement le plateau et pondère dynamiquement chaque canal de caractéristiques par un score entre 0 et 1 selon l'état tactique courant. L'activation lisse <strong>Swish</strong> améliore la propagation des gradients.
+              </p>
+              <p>
+                <strong>Observation :</strong> convergence très saine et continue sur les 2&nbsp;000 époques, dominant nettement toutes les architectures de base.
+              </p>
+            </div>
+            <div class="arch-footer">
+              <div class="arch-metric">Policy Acc : <strong>47,21&nbsp;%</strong></div>
+              <div>Val Loss : <strong>1.9665</strong></div>
+            </div>
+          </div>
+
+          <!-- Model D -->
+          <div class="arch-card">
+            <div>
+              <div class="arch-top">
+                <h3>D. Modèle MixNet (Convolutions hétérogènes)</h3>
+                <span class="arch-badge">+5,33 pts</span>
+              </div>
+              <div class="arch-formula">Split canaux → Filtres parallèles 3×3 ∥ 5×5 ∥ 7×7</div>
+              <p>
+                <strong>Avantage :</strong> chaque couche capture simultanément des motifs très locaux (formes tactiques de contact en 3×3) et des influences stratégiques plus larges (5×5 et 7×7) sans surcoût paramétrique majeur.
+              </p>
+              <p>
+                <strong>Observation :</strong> résultats quasi équivalents à SE + Swish (meilleure Validation Loss des 4 modèles de base à 1.9638), confirmant sa forte expressivité.
+              </p>
+            </div>
+            <div class="arch-footer">
+              <div class="arch-metric">Policy Acc : <strong>46,66&nbsp;%</strong></div>
+              <div>Val Loss : <strong>1.9638</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="report-section" id="distillation">
+        <div class="section-num">Section 03 · Stratégie d'Optimisation 1</div>
+        <h2>La Distillation de Connaissances (Knowledge Distillation)</h2>
+        <p>
+          Pour dépasser le plafond de <strong>47,21&nbsp;%</strong> atteint de zéro, un modèle <strong>Professeur</strong> trois fois plus grand a été entraîné longuement afin de transférer ses distributions de probabilités riches (<em>« Dark Knowledge »</em>) vers un modèle <strong>Élève</strong> contraint à 100k paramètres.
+        </p>
+
+        <!-- Distillation SVG -->
+        <div class="figure-box">
+          <div class="figure-title" style="margin-bottom:14px;">Transfert de « Dark Knowledge » par Divergence de Kullback-Leibler (10 000 époques)</div>
+          <svg viewBox="0 0 820 158" width="100%" role="img" aria-label="Diagramme de distillation Professeur 300k vers Élève 100k via KL Divergence">
+            <!-- Teacher -->
+            <rect x="10" y="18" width="235" height="120" rx="11" fill="#18181b"/>
+            <text x="127" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Modèle Professeur (Teacher)</text>
+            <text x="127" y="68" text-anchor="middle" font-size="11.5" fill="#d4d4d8">SE + Swish · 50 filtres · 6 blocs</text>
+            <text x="127" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#93c5fd">~300 000 paramètres</text>
+            <rect x="44" y="100" width="166" height="24" rx="6" fill="#27272a"/>
+            <text x="127" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4ade80">51,01 % Acc · Loss 1.7554</text>
+
+            <!-- KL Arrow -->
+            <line x1="252" y1="78" x2="314" y2="78" stroke="#7c3aed" stroke-width="2"/>
+            <polygon points="313,72 324,78 313,84" fill="#7c3aed"/>
+
+            <!-- KL Box -->
+            <rect x="330" y="34" width="184" height="88" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.3"/>
+            <text x="422" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">KL Divergence + MSE</text>
+            <text x="422" y="81" text-anchor="middle" font-size="11" fill="#4c1d95">Imitation des probabilités</text>
+            <text x="422" y="98" text-anchor="middle" font-size="11" fill="#4c1d95">nuancées (coups alternatifs)</text>
+
+            <!-- Arrow to Student -->
+            <line x1="520" y1="78" x2="564" y2="78" stroke="#7c3aed" stroke-width="2"/>
+            <polygon points="563,72 574,78 563,84" fill="#7c3aed"/>
+
+            <!-- Student -->
+            <rect x="580" y="18" width="230" height="120" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="695" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Modèle Élève (Student)</text>
+            <text x="695" y="68" text-anchor="middle" font-size="11.5" fill="#1d4ed8">SE + Swish · Homogène</text>
+            <text x="695" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181b">~100 000 paramètres</text>
+            <rect x="610" y="100" width="170" height="24" rx="6" fill="#1d4ed8"/>
+            <text x="695" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">48,60 % Acc (+1,4 %) · 1.8523</text>
+          </svg>
+        </div>
+
+        <div class="callout purple">
+          <div class="callout-title">Pourquoi la Distillation surpasse l'entraînement classique ?</div>
+          <p>
+            Au lieu d'apprendre uniquement à partir d'un label binaire (le seul coup joué dans la partie), l'Élève apprend la <strong>distribution complète des probabilités du Professeur</strong> via la divergence de Kullback-Leibler. Il assimile ainsi que certains coups alternatifs conservent une forte valeur stratégique, offrant un <strong>gain net de +1,4&nbsp;%</strong> (47,21&nbsp;% → <strong>48,60&nbsp;%</strong>) sans aucun surcoût à l'inférence.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="report-section" id="pruning">
+        <div class="section-num">Section 04 · Stratégie d'Optimisation 2</div>
+        <h2>L'Élagage Progressif par Magnitude (Pruning)</h2>
+        <p>
+          La seconde stratégie prend le contre-pied de la distillation : au lieu d'entraîner un petit réseau à imiter un grand, on part directement du <strong>modèle Professeur de ~300k paramètres</strong> (51,01&nbsp;%) et l'on retire mathématiquement ses connexions les moins utiles jusqu'à atteindre le budget cible de <strong>~100k paramètres actifs</strong>.
+        </p>
+
+        <div class="opt-metrics">
+          <div class="opt-box">
+            <div class="opt-box-lbl">Sparsité finale atteinte</div>
+            <div class="opt-box-val" style="color:var(--emerald);">66,6&nbsp;%</div>
+            <div class="opt-box-sub">~300k → ~100k poids actifs</div>
+          </div>
+          <div class="opt-box">
+            <div class="opt-box-lbl">Précision finale (10k époques)</div>
+            <div class="opt-box-val" style="color:var(--emerald);">49,0&nbsp;%</div>
+            <div class="opt-box-sub">Meilleur score 100k du projet</div>
+          </div>
+          <div class="opt-box">
+            <div class="opt-box-lbl">Validation Loss finale</div>
+            <div class="opt-box-val">1.81</div>
+            <div class="opt-box-sub">Planification cubique + Cosine Annealing</div>
+          </div>
+        </div>
+
+        <!-- Exact Cubic Sparsity Curve SVG -->
+        <div class="figure-box">
+          <div class="figure-title" style="margin-bottom:6px;">Dynamique de l'élagage progressif cubique sur 10 000 époques (Cosine Annealing)</div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">
+            Courbe exacte de la loi de sparsité cubique <code>s(t) = 66,6 % × (1 − (1 − t / 10000)³)</code> couplée aux repères mesurés de précision et de perte observés pendant le fine-tuning.
+          </p>
+          <svg id="pruning-svg" viewBox="0 0 820 220" width="100%" role="img" aria-label="Courbe cubique de sparsité jusqu'à 66,6 % sur 10 000 époques"></svg>
+          <div class="figure-caption">
+            Les poids de plus faible valeur absolue sont annulés progressivement selon une trajectoire cubique douce (forte compression au début tant que le réseau est plastique, puis stabilisation fine entre 6&nbsp;000 et 10&nbsp;000 époques). Entre 0 et 3&nbsp;500 époques, la précision se maintient autour de ~50&nbsp;% (Loss ~1.785) avant de se stabiliser à <strong>49,0&nbsp;%</strong> (Loss <strong>1.81</strong>) une fois les deux tiers des poids retirés.
+          </div>
+        </div>
+
+        <div class="callout emerald">
+          <div class="callout-title">Verdict sur l'Élagage : efficacité remarquable sur longue durée</div>
+          <p>
+            En conservant <strong>49,0&nbsp;% de précision</strong> à 66,6&nbsp;% de sparsité, le modèle élagué surpasse à la fois le meilleur modèle entraîné de zéro (<strong>+1,8 pt</strong> vs SE + Swish) et l'Élève distillé (<strong>+0,4 pt</strong>), capturant <strong>96,1&nbsp;% des performances du Professeur</strong> avec trois fois moins de paramètres actifs.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="report-section" id="conclusion">
+        <div class="section-num">Section 05</div>
+        <h2>Conclusion, Bilan Comparatif &amp; Perspectives</h2>
+        <p>
+          Ce travail démontre que la conception d'une IA performante au Go sous contrainte matérielle sévère (~100k paramètres) ne repose pas sur un unique levier, mais sur la synergie entre <strong>architecture frugale adaptée au goban</strong> et <strong>compression progressive issue d'un modèle sur-paramétré</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modèle / Stratégie</th>
+                <th>Paramètres actifs</th>
+                <th>Époques</th>
+                <th>Validation Loss</th>
+                <th>Policy Accuracy</th>
+                <th>Gain vs ResNet</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A. ResNet + GAP</strong></td>
+                <td>~100k</td>
+                <td>2 000</td>
+                <td>2.2389</td>
+                <td>41,33&nbsp;%</td>
+                <td>—</td>
+                <td><span class="tag-pill">Référence</span></td>
+              </tr>
+              <tr>
+                <td><strong>B. MobileNetV2</strong> (6 blocs)</td>
+                <td>~100k</td>
+                <td>2 000</td>
+                <td>2.1418</td>
+                <td>43,21&nbsp;%</td>
+                <td>+1,88 pt</td>
+                <td><span class="tag-pill">Convolutions séparables</span></td>
+              </tr>
+              <tr>
+                <td><strong>D. MixNet</strong> (3×3 / 5×5 / 7×7)</td>
+                <td>~100k</td>
+                <td>2 000</td>
+                <td>1.9638</td>
+                <td>46,66&nbsp;%</td>
+                <td>+5,33 pts</td>
+                <td><span class="tag-pill">Multi-échelles</span></td>
+              </tr>
+              <tr>
+                <td><strong>C. SE + Swish</strong> (Attention canal)</td>
+                <td>~100k</td>
+                <td>2 000</td>
+                <td>1.9665</td>
+                <td><strong>47,21&nbsp;%</strong></td>
+                <td>+5,88 pts</td>
+                <td><span class="tag-pill tag-blue">Meilleur de zéro</span></td>
+              </tr>
+              <tr>
+                <td><strong>Distillation — Élève SE + Swish</strong></td>
+                <td>~100k</td>
+                <td>10 000</td>
+                <td>1.8523</td>
+                <td><strong>48,60&nbsp;%</strong></td>
+                <td>+7,27 pts</td>
+                <td><span class="tag-pill tag-purple">Dark Knowledge (+1,4 %)</span></td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>Élagage Progressif (Sparsité 66,6&nbsp;%)</strong></td>
+                <td><strong>~100k</strong> <span style="color:var(--ink-muted);font-weight:400;">(sur 300k)</span></td>
+                <td>10 000</td>
+                <td><strong>1.81</strong></td>
+                <td><strong>49,0&nbsp;%</strong></td>
+                <td><strong>+7,67 pts</strong></td>
+                <td><span class="tag-pill tag-win">Meilleur 100k</span></td>
+              </tr>
+              <tr class="row-teacher">
+                <td><em>Professeur SE + Swish (hors budget)</em></td>
+                <td><em>~300k</em></td>
+                <td><em>10 000</em></td>
+                <td><em>1.7554</em></td>
+                <td><em>51,01&nbsp;%</em></td>
+                <td><em>+9,68 pts</em></td>
+                <td><span class="tag-pill">Borne Professeur</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="verdict-grid">
+          <div class="verdict-card">
+            <div class="verdict-num">1</div>
+            <h3>Architectures de base</h3>
+            <p>Parmi les modèles de 100k paramètres entraînés de zéro, <strong>SE + Swish</strong> s'impose (<strong>47,21&nbsp;%</strong>), confirmant l'apport décisif de l'attention par canal pour lire la structure globale du goban.</p>
+          </div>
+
+          <div class="verdict-card">
+            <div class="verdict-num">2</div>
+            <h3>Distillation de Connaissances</h3>
+            <p>Elle hisse la même architecture à <strong>48,60&nbsp;%</strong> (<strong>+1,4&nbsp;% net</strong>), démontrant l'efficacité du transfert de <em>Dark Knowledge</em> sans aucun surcoût lors de l'inférence.</p>
+          </div>
+
+          <div class="verdict-card best">
+            <div class="verdict-num">3</div>
+            <h3>Le grand gagnant : Élagage par Magnitude</h3>
+            <p>Le pruning progressif sur 10&nbsp;000 époques appliqué au Professeur 300k atteint la meilleure performance globale (<strong>49,0&nbsp;%</strong>) tout en respectant le budget de ~100k paramètres actifs (<strong>66,6&nbsp;% de sparsité</strong>).</p>
+          </div>
+
+          <div class="verdict-card">
+            <div class="verdict-num">4</div>
+            <h3>Perspectives pour dépasser les 50&nbsp;%</h3>
+            <p>Avec davantage de puissance de calcul, distiller depuis un <strong>modèle Professeur beaucoup plus large</strong> ou adopter des méthodes adaptatives comme le <strong>Movement Pruning</strong> permettrait de franchir nettement la barre des 50&nbsp;%.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>Frédéric Delcroix — Executive Master IA &amp; Sciences des Données, Université Paris Dauphine (Août 2026)</div>
+        <div>
+          <a href="https://github.com/FredericDlx/Go" target="_blank" rel="noopener">Dépôt Go</a> ·
+          <a href="https://github.com/FredericDlx" target="_blank" rel="noopener">GitHub @FredericDlx</a> ·
+          <a href="https://fredericdlx.github.io/" target="_blank" rel="noopener">Portfolio</a>
+        </div>
+      </footer>
+    </article>
   </div>
+
+  <script>
+    const EXPERIMENTS = [
+      {
+        name: "A. ResNet + GAP",
+        sub: "~100k params · 2 000 époques (Baseline)",
+        acc: 41.33,
+        loss: 2.2389,
+        cls: "bar-base",
+        tag: "Référence"
+      },
+      {
+        name: "B. MobileNetV2",
+        sub: "~100k params · 6 blocs · 2 000 époques",
+        acc: 43.21,
+        loss: 2.1418,
+        cls: "bar-mob",
+        tag: "+1,88 pt"
+      },
+      {
+        name: "D. MixNet (3×3 / 5×5 / 7×7)",
+        sub: "~100k params · 2 000 époques",
+        acc: 46.66,
+        loss: 1.9638,
+        cls: "bar-mix",
+        tag: "+5,33 pts"
+      },
+      {
+        name: "C. SE + Swish (From Scratch)",
+        sub: "~100k params · 2 000 époques",
+        acc: 47.21,
+        loss: 1.9665,
+        cls: "bar-se",
+        tag: "+5,88 pts"
+      },
+      {
+        name: "Distillation — Élève SE + Swish",
+        sub: "~100k params · KL Divergence · 10 000 époques",
+        acc: 48.60,
+        loss: 1.8523,
+        cls: "bar-dist",
+        tag: "+7,27 pts"
+      },
+      {
+        name: "Élagage Progressif (Pruning)",
+        sub: "~100k actifs (66,6 % sparsité) · 10 000 époques",
+        acc: 49.00,
+        loss: 1.8100,
+        cls: "bar-prune",
+        tag: "🏆 +7,67 pts"
+      },
+      {
+        name: "Professeur SE + Swish (Référence 300k)",
+        sub: "~300k params (hors budget) · 10 000 époques",
+        acc: 51.01,
+        loss: 1.7554,
+        cls: "bar-teacher",
+        tag: "Borne 300k"
+      }
+    ];
+
+    function renderBenchmark(metric) {
+      const el = document.getElementById("bench-chart");
+      el.innerHTML = "";
+      EXPERIMENTS.forEach((exp) => {
+        const row = document.createElement("div");
+        row.className = "bench-row";
+
+        let pctWidth = 0;
+        let valText = "";
+        let deltaText = "";
+        let deltaClass = "bench-delta";
+
+        if (metric === "acc") {
+          // Scale cleanly from 35% to 53% to highlight differences visually without distorting order
+          pctWidth = Math.max(12, Math.min(100, ((exp.acc - 34) / (52.5 - 34)) * 100));
+          valText = `${exp.acc.toFixed(2).replace(".", ",")} %`;
+          deltaText = exp.tag;
+          if (exp.cls === "bar-base" || exp.cls === "bar-teacher") deltaClass += " muted";
+        } else {
+          // For loss, lower is better -> invert bar fill width so better (lower loss) extends further right or show direct scale
+          pctWidth = Math.max(16, Math.min(100, ((exp.loss - 1.60) / (2.35 - 1.60)) * 100));
+          valText = exp.loss.toFixed(4);
+          const diff = exp.loss - 2.2389;
+          deltaText = diff === 0 ? "Référence" : `${diff.toFixed(3)} loss`;
+          if (diff === 0 || exp.cls === "bar-teacher") deltaClass += " muted";
+        }
+
+        row.innerHTML = `
+          <div class="bench-label">
+            ${exp.name}
+            <small>${exp.sub}</small>
+          </div>
+          <div class="bench-track">
+            <div class="bench-bar ${exp.cls}" style="width:${pctWidth.toFixed(1)}%"></div>
+          </div>
+          <div class="bench-val">
+            ${valText}
+            <span class="${deltaClass}">${deltaText}</span>
+          </div>
+        `;
+        el.appendChild(row);
+      });
+    }
+
+    // Build exact cubic pruning curve SVG: s(t) = 66.6 * (1 - (1 - t/10000)^3)
+    function renderPruningChart() {
+      const svg = document.getElementById("pruning-svg");
+      const padL = 54, padR = 28, padT = 18, padB = 34;
+      const w = 820 - padL - padR;
+      const h = 220 - padT - padB;
+
+      let pts = [];
+      let areaPts = [`${padL},${padT + h}`];
+      for (let i = 0; i <= 100; i++) {
+        const frac = i / 100;
+        const sparsity = 66.6 * (1 - Math.pow(1 - frac, 3));
+        const x = padL + frac * w;
+        const y = padT + h - (sparsity / 75) * h;
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        areaPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      areaPts.push(`${padL + w},${padT + h}`);
+
+      let grid = "";
+      [0, 20, 40, 60, 66.6].forEach((val) => {
+        const y = padT + h - (val / 75) * h;
+        const isTarget = val === 66.6;
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + w}" y2="${y.toFixed(1)}" stroke="${isTarget ? '#15803d' : '#e7e5e4'}" stroke-dasharray="${isTarget ? '5,4' : ''}" stroke-width="${isTarget ? '1.2' : '1'}"/>`;
+        grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="${isTarget ? '700' : '500'}" fill="${isTarget ? '#15803d' : '#71717a'}">${val}%</text>`;
+      });
+
+      [0, 2000, 4000, 6000, 8000, 10000].forEach((ep) => {
+        const x = padL + (ep / 10000) * w;
+        grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + h}" stroke="#f0eeeb" stroke-width="1"/>`;
+        grid += `<text x="${x.toFixed(1)}" y="${padT + h + 18}" text-anchor="middle" font-size="10.5" fill="#71717a">${ep.toLocaleString("fr-FR")}</text>`;
+      });
+
+      const endY = padT + h - (66.6 / 75) * h;
+      const midX = padL + 0.30 * w;
+      const midS = 66.6 * (1 - Math.pow(0.70, 3));
+      const midY = padT + h - (midS / 75) * h;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="pruneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#15803d" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#15803d" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <polygon points="${areaPts.join(" ")}" fill="url(#pruneGrad)"/>
+        <polyline points="${pts.join(" ")}" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Key milestone markers -->
+        <circle cx="${midX.toFixed(1)}" cy="${midY.toFixed(1)}" r="4.5" fill="#ffffff" stroke="#15803d" stroke-width="2.2"/>
+        <rect x="${(midX + 10).toFixed(1)}" y="${(midY - 22).toFixed(1)}" width="196" height="34" rx="6" fill="#ffffff" stroke="#e7e5e4"/>
+        <text x="${(midX + 18).toFixed(1)}" y="${(midY - 8).toFixed(1)}" font-size="10.5" font-weight="700" fill="#18181b">Époque ~3 000 · Sparsité ${midS.toFixed(1)} %</text>
+        <text x="${(midX + 18).toFixed(1)}" y="${(midY + 6).toFixed(1)}" font-size="10" fill="#52525b">Acc ~50 % · Loss minimale ~1.785</text>
+
+        <circle cx="${padL + w}" cy="${endY.toFixed(1)}" r="5" fill="#15803d"/>
+        <rect x="${padL + w - 188}" y="${(endY + 12).toFixed(1)}" width="184" height="36" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+        <text x="${padL + w - 180}" y="${(endY + 27).toFixed(1)}" font-size="10.5" font-weight="700" fill="#15803d">Époque 10 000 · ~100k actifs</text>
+        <text x="${padL + w - 180}" y="${(endY + 41).toFixed(1)}" font-size="10.5" font-weight="600" fill="#14532d">Policy Acc : 49,0 % · Loss 1.81</text>
+
+        <text x="${padL + w / 2}" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#52525b">Époques d'entraînement (Cosine Annealing)</text>
+      `;
+    }
+
+    // Tab switching
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderBenchmark(btn.dataset.metric);
+      });
+    });
+
+    // Scroll progress bar & active TOC link
+    const progressEl = document.getElementById("progress-bar");
+    const sections = ["synthese", "donnees", "architectures", "distillation", "pruning", "conclusion"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const tocLinks = document.querySelectorAll(".toc-link");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = `${docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0}%`;
+
+      let current = sections[0].id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 140) current = sec.id;
+      }
+      tocLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+      });
+    });
+
+    renderBenchmark("acc");
+    renderPruningChart();
+  </script>
 </body>
 </html>
